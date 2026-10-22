@@ -15,9 +15,25 @@ ext.unifiedTaskOverview.ui.TileListWidget = function ( cfg ) {
 	} );
 	this.searchInput.connect( this, { change: 'onSearch' } );
 
+	this.noResults = new OO.ui.PanelLayout( {
+		expanded: false,
+		padded: true,
+		classes: [ 'unified-taskoverview-empty' ]
+	} );
+	const noResultsTitle = new OO.ui.LabelWidget( {
+		label: mw.message( 'unifiedtaskoverview-label-no-results' ).plain(),
+		classes: [ 'unified-taskoverview-empty-title' ]
+	} );
+	const noResultsDescription = new OO.ui.LabelWidget( {
+		label: mw.message( 'unifiedtaskoverview-label-no-results-description' ).plain(),
+		classes: [ 'unified-taskoverview-empty-description' ]
+	} );
+	this.noResults.$element.attr( 'role', 'status' )
+		.append( noResultsTitle.$element, noResultsDescription.$element );
+	this.noResults.toggle( false );
 	this.$tileList = $( '<ul>' ).addClass( 'ul-tiles' );
 	this.$element.addClass( 'task-overview' )
-		.append( this.searchInput.$element, this.$tileList );
+		.append( this.searchInput.$element, this.noResults.$element, this.$tileList );
 
 	const items = cfg.items || [];
 	if ( items.length === 0 ) {
@@ -37,22 +53,14 @@ OO.inheritClass( ext.unifiedTaskOverview.ui.TileListWidget, OO.ui.Widget );
 
 ext.unifiedTaskOverview.ui.TileListWidget.prototype.applyFilter = function ( filterKey ) {
 	this.activeFilter = filterKey;
-	this.tileWidgets.forEach( ( tile ) => {
-		tile.toggle( filterKey === 'all' || tile.taskData.wiki_id === filterKey );
-	} );
+	this.onSearch( this.searchInput.getValue() );
 };
 
 ext.unifiedTaskOverview.ui.TileListWidget.prototype.onSearch = function ( value ) {
 	const search = value.toLowerCase();
+	let visibleCount = 0;
 	this.tileWidgets.forEach( ( tile ) => {
-		if ( search === '' ) {
-			tile.toggle( this.activeFilter === 'all' || tile.taskData.wiki_id === this.activeFilter );
-			return;
-		}
-		if ( this.activeFilter !== 'all' && tile.taskData.wiki_id !== this.activeFilter ) {
-			tile.toggle( false );
-			return;
-		}
+		const matchesFilter = this.activeFilter === 'all' || tile.taskData.wiki_id === this.activeFilter;
 		const text = [
 			tile.taskData.type,
 			tile.taskData.header,
@@ -60,8 +68,13 @@ ext.unifiedTaskOverview.ui.TileListWidget.prototype.onSearch = function ( value 
 			tile.taskData.body
 		].join( ' ' ).toLowerCase();
 
-		tile.toggle( text.includes( search ) );
+		const visible = matchesFilter && text.includes( search );
+		tile.toggle( visible );
+		if ( visible ) {
+			visibleCount++;
+		}
 	} );
+	this.noResults.toggle( this.tileWidgets.length > 0 && visibleCount === 0 );
 };
 
 ext.unifiedTaskOverview.ui.TileListWidget.prototype.buildFilterData = function () {

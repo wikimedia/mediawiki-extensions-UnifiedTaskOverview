@@ -57,6 +57,8 @@
 			],
 			"messages": [
 				"unifiedtaskoverview-label-no-task",
+				"unifiedtaskoverview-label-no-results",
+				"unifiedtaskoverview-label-no-results-description",
 				"unifiedtaskoverview-search-placeholder",
 				"unifiedtaskoverview-filter-all",
 				"unifiedtaskoverview-filter-wikis-section-label"

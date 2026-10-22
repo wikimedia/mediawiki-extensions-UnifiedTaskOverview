@@ -120,6 +120,30 @@
 	list-style: none;
 }
 
+.unified-taskoverview-empty {
+	margin-top: @spacing-100;
+	padding: @spacing-100 * 2;
+	background-color: @background-color-neutral-subtle;
+	text-align: center;
+
+	.unified-taskoverview-empty-title,
+	.unified-taskoverview-empty-description {
+		display: block;
+		white-space: normal;
+	}
+
+	.unified-taskoverview-empty-title {
+		color: @color-base;
+		font-size: @font-size-large;
+		font-weight: bold;
+	}
+
+	.unified-taskoverview-empty-description {
+		margin-top: @spacing-50;
+		color: @color-subtle;
+	}
+}
+
 div.no-tasks {
 	width: 100%;
 	text-align: center;

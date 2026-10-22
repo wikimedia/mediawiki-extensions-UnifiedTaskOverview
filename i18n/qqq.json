@@ -26,5 +26,7 @@
 	"unifiedtaskoverview-mytasks-column-instance": "Header of the column showing the wiki a task originates from, in the <code>&lt;mytasks&gt;</code> tag.\n{{Identical|Wiki}}",
 	"unifiedtaskoverview-mytasks-attr-types-label": "Label of the field choosing the types of task the <code>&lt;mytasks&gt;</code> tag lists, in the tag inspector.\n{{Identical|Show}}",
 	"unifiedtaskoverview-mytasks-attr-types-help": "Help text of the field choosing the types of task the <code>&lt;mytasks&gt;</code> tag lists, in the tag inspector.",
-	"unifiedtaskoverview-mytasks-column-type": "Header of the column showing the type of a task, in the <code>&lt;mytasks&gt;</code> tag. Only shown if the list shows more than one type.\n{{Identical|Type}}"
+	"unifiedtaskoverview-mytasks-column-type": "Header of the column showing the type of a task, in the <code>&lt;mytasks&gt;</code> tag. Only shown if the list shows more than one type.\n{{Identical|Type}}",
+	"unifiedtaskoverview-label-no-results": "Title of the empty-state panel on the task overview when tasks exist but none match the current search and wiki filter.",
+	"unifiedtaskoverview-label-no-results-description": "Secondary label in the empty-state panel suggesting how to adjust a search with no matching tasks."
 }
