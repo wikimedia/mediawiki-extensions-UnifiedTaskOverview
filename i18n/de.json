@@ -22,5 +22,7 @@
 	"unifiedtaskoverview-mytasks-column-instance": "Wiki",
 	"unifiedtaskoverview-mytasks-attr-types-label": "Anzeigen",
 	"unifiedtaskoverview-mytasks-attr-types-help": "Wähle aus, welche Arten von Aufgaben die Liste anzeigt. Leer lassen, um alle Arten anzuzeigen.",
-	"unifiedtaskoverview-mytasks-column-type": "Typ"
+	"unifiedtaskoverview-mytasks-column-type": "Typ",
+	"unifiedtaskoverview-label-no-results": "Keine Aufgaben gefunden.",
+	"unifiedtaskoverview-label-no-results-description": "Keine Aufgaben stimmen mit dem Suchbegriff überein. {{#FORMAL:Überprüfe|Überprüfen Sie}} die Schreibweise oder {{#FORMAL:versuche|versuchen Sie}} einen anderen Suchbegriff."
 }

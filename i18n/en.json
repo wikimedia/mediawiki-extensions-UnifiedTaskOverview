@@ -24,5 +24,7 @@
 	"unifiedtaskoverview-mytasks-column-instance": "Wiki",
 	"unifiedtaskoverview-mytasks-attr-types-label": "Show",
 	"unifiedtaskoverview-mytasks-attr-types-help": "Select which kinds of tasks to show in the list. Leave empty to show all kinds.",
-	"unifiedtaskoverview-mytasks-column-type": "Type"
+	"unifiedtaskoverview-mytasks-column-type": "Type",
+	"unifiedtaskoverview-label-no-results": "No tasks found.",
+	"unifiedtaskoverview-label-no-results-description": "No tasks match your search. Check the spelling or try a different search term."
 }
