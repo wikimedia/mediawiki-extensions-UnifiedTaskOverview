@@ -22,12 +22,7 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "Namespace",
 	"unifiedtaskoverview-mytasks-column-description": "Description",
 	"unifiedtaskoverview-mytasks-column-instance": "Wiki",
-	"unifiedtaskoverview-droplet-mytasks-task": "My open tasks",
-	"unifiedtaskoverview-droplet-mytasks-task-desc": "Displays all open tasks the current user is assigned to.",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation": "My open read confirmations",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation-desc": "Displays all open read confirmations the current user is assigned to.",
-	"unifiedtaskoverview-mytasks-attr-type-label": "Type",
-	"unifiedtaskoverview-mytasks-type-task": "Tasks",
-	"unifiedtaskoverview-mytasks-type-workflow": "Workflows",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Read confirmations"
+	"unifiedtaskoverview-mytasks-attr-types-label": "Show",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Select which kinds of tasks to show in the list. Leave empty to show all kinds.",
+	"unifiedtaskoverview-mytasks-column-type": "Type"
 }

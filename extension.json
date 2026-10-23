@@ -15,24 +15,18 @@
 	},
 	"attributes": {
 		"UnifiedTaskOverview": {
-			"TaskDescriptorRegistry": []
+			"TaskDescriptorRegistry": [],
+			"TaskTypeRegistry": []
 		},
 		"BlueSpiceDiscovery": {
 			"AttentionIndicatorRegistry": {
 				"taskoverview": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\AttentionIndicator\\TaskOverview::factory"
 			}
 		},
-		"ContentDroplets": {
-			"Droplets": {
-				"mytasks": {
-					"class": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\ContentDroplets\\MyTasksDroplet",
-					"args": [ "task" ]
-				},
-				"mytasks-readconfirmation": {
-					"class": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\ContentDroplets\\MyTasksDroplet",
-					"args": [ "readconfirmation" ]
-				}
-			}
+		"VisualEditor": {
+			"PluginModules": [
+				"ext.unifiedTaskOverview.tag.mytasks.ve"
+			]
 		}
 	},
 	"callback": "mwsInitComponents",
@@ -72,9 +66,13 @@
 			]
 		},
 		"ext.unifiedTaskOverview.tag.mytasks": {
-			"scripts": [
+			"packageFiles": [
+				"tag/init.js",
 				"tag/MyTasksGrid.js",
-				"tag/init.js"
+				{
+					"name": "tag/types.json",
+					"callback": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\ResourceLoader\\TaskTypes::makeConfig"
+				}
 			],
 			"messages": [
 				"unifiedtaskoverview-mytasks-empty",
@@ -83,7 +81,8 @@
 				"unifiedtaskoverview-mytasks-column-page",
 				"unifiedtaskoverview-mytasks-column-namespace",
 				"unifiedtaskoverview-mytasks-column-description",
-				"unifiedtaskoverview-mytasks-column-instance"
+				"unifiedtaskoverview-mytasks-column-instance",
+				"unifiedtaskoverview-mytasks-column-type"
 			],
 			"dependencies": [
 				"ext.oOJSPlus.data",
@@ -93,6 +92,18 @@
 		"ext.unifiedTaskOverview.tag.mytasks.styles": {
 			"styles": [
 				"tag/mytasks.less"
+			]
+		},
+		"ext.unifiedTaskOverview.tag.mytasks.ve": {
+			"packageFiles": [
+				"ve/MyTasksDefinition.js",
+				{
+					"name": "ve/types.json",
+					"callback": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\ResourceLoader\\TaskTypes::makeConfig"
+				}
+			],
+			"dependencies": [
+				"ext.unifiedTaskOverview.tag.mytasks.styles"
 			]
 		}
 	},
@@ -108,13 +119,19 @@
 			"class": "MediaWiki\\Extension\\UnifiedTaskOverview\\HookHandler\\LoadExtensionSchemaUpdates\\RunDatabaseUpdates"
 		},
 		"registerTags": {
-			"class": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\HookHandler\\RegisterTags"
+			"class": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\HookHandler\\RegisterTags",
+			"services": [ "UnifiedTaskOverview.TaskTypeRegistry" ]
+		},
+		"registerDroplets": {
+			"class": "\\MediaWiki\\Extension\\UnifiedTaskOverview\\HookHandler\\RegisterDroplets",
+			"services": [ "UnifiedTaskOverview.TaskTypeRegistry" ]
 		}
 	},
 	"Hooks": {
 		"SkinTemplateNavigation::Universal": "setup",
 		"LoadExtensionSchemaUpdates": "runDatabaseUpdates",
-		"MWStakeGenericTagHandlerInitTags": "registerTags"
+		"MWStakeGenericTagHandlerInitTags": "registerTags",
+		"ContentDropletsGetDroplets": "registerDroplets"
 	},
 	"RestRoutes": [
 		{

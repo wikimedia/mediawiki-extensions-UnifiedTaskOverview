@@ -1,3 +1,5 @@
+const MyTasksGrid = require( './MyTasksGrid.js' );
+
 function getTasks() {
 	return $.ajax( {
 		url: mw.util.wikiScript( 'rest' ) + '/unifiedtaskoverview/list',
@@ -67,9 +69,13 @@ $( () => {
 		tasks = tasks || [];
 		loadTaskModules( tasks );
 		$containers.each( ( index, element ) => {
-			const grid = new ext.unifiedTaskOverview.ui.MyTasksGrid( {
+			const types = ( $( element ).attr( 'data-types' ) || '' )
+				.split( ',' )
+				.map( ( type ) => type.trim() )
+				.filter( ( type ) => type !== '' );
+			const grid = new MyTasksGrid( {
 				items: tasks,
-				type: $( element ).attr( 'data-type' ) || 'task'
+				types: types
 			} );
 			$( element ).append( grid.$element );
 		} );

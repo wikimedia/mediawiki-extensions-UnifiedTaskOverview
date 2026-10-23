@@ -3,19 +3,26 @@
 namespace MediaWiki\Extension\UnifiedTaskOverview\ContentDroplets;
 
 use MediaWiki\Extension\ContentDroplets\Droplet\TagDroplet;
+use MediaWiki\Extension\UnifiedTaskOverview\TaskType;
 use MediaWiki\Message\Message;
 
 /**
- * Inserts the <mytasks> tag for one type of task. Every type is registered as a droplet
- * of its own, so editors pick the list they want instead of configuring it.
+ * Inserts the <mytasks> tag for one type of task. Every type that registers a droplet
+ * gets one of its own, so the list starts out with the type the editor picked; the
+ * inspector then lets them add more.
  */
 class MyTasksDroplet extends TagDroplet {
 
 	/**
-	 * @param string $type One of the keys of MyTasks::TYPES
+	 * Icon of droplets that do not bring one of their own
+	 */
+	private const DEFAULT_ICON = 'droplet-mytasks';
+
+	/**
+	 * @param TaskType $type
 	 */
 	public function __construct(
-		private readonly string $type = 'task'
+		private readonly TaskType $type
 	) {
 	}
 
@@ -23,34 +30,35 @@ class MyTasksDroplet extends TagDroplet {
 	 * @inheritDoc
 	 */
 	public function getName(): Message {
-		// The following messages are used here:
-		// * unifiedtaskoverview-droplet-mytasks-task
-		// * unifiedtaskoverview-droplet-mytasks-readconfirmation
-		return Message::newFromKey( "unifiedtaskoverview-droplet-mytasks-{$this->type}" );
+		return Message::newFromKey( $this->type->droplet['name'] );
 	}
 
 	/**
 	 * @inheritDoc
 	 */
 	public function getDescription(): Message {
-		// The following messages are used here:
-		// * unifiedtaskoverview-droplet-mytasks-task-desc
-		// * unifiedtaskoverview-droplet-mytasks-readconfirmation-desc
-		return Message::newFromKey( "unifiedtaskoverview-droplet-mytasks-{$this->type}-desc" );
+		return Message::newFromKey( $this->type->droplet['description'] ?? $this->type->droplet['name'] );
 	}
 
 	/**
 	 * @inheritDoc
 	 */
 	public function getIcon(): string {
-		return "droplet-mytasks-{$this->type}";
+		return $this->type->droplet['icon'] ?? self::DEFAULT_ICON;
 	}
 
 	/**
+	 * Featured droplets are also offered on the "Featured" tab of the droplet dialog
+	 *
 	 * @return array
 	 */
 	public function getCategories(): array {
-		return [ 'content', 'lists', 'data' ];
+		$categories = [ 'content', 'lists', 'data' ];
+		if ( !empty( $this->type->droplet['featured'] ) ) {
+			$categories[] = 'featured';
+		}
+
+		return $categories;
 	}
 
 	/**
@@ -64,7 +72,7 @@ class MyTasksDroplet extends TagDroplet {
 	 * @return array
 	 */
 	protected function getAttributes(): array {
-		return [ 'type' => $this->type ];
+		return [ 'types' => $this->type->key ];
 	}
 
 	/**
@@ -78,13 +86,16 @@ class MyTasksDroplet extends TagDroplet {
 	 * @return array
 	 */
 	public function getRLModules(): array {
-		return [ 'ext.unifiedTaskOverview.tag.mytasks.styles' ];
+		return array_merge( [ 'ext.unifiedTaskOverview.tag.mytasks.styles' ], $this->type->styles );
 	}
 
 	/**
+	 * Opens the inspector of the tag preset to the type of this droplet, see
+	 * resources/ve/MyTasksDefinition.js
+	 *
 	 * @return string|null
 	 */
 	public function getVeCommand(): ?string {
-		return 'mytasksCommand';
+		return "mytasks-{$this->type->key}Command";
 	}
 }

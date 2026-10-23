@@ -10,7 +10,8 @@
 	},
 	"globals": {
 		"ext": "readonly",
-		"OOJSPlus": "readonly"
+		"OOJSPlus": "readonly",
+		"ve": "readonly"
 	},
 	"rules": {
 		"no-jquery/no-done-fail": "warn",

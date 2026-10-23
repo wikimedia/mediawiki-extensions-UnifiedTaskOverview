@@ -3,6 +3,8 @@
 namespace MediaWiki\Extension\UnifiedTaskOverview\Tag;
 
 use MediaWiki\Extension\UnifiedTaskOverview\Tag\Handler\MyTasksHandler;
+use MediaWiki\Extension\UnifiedTaskOverview\TaskType;
+use MediaWiki\Extension\UnifiedTaskOverview\TaskTypeRegistry;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MWStake\MediaWiki\Component\FormEngine\StandaloneFormSpecification;
@@ -10,19 +12,23 @@ use MWStake\MediaWiki\Component\GenericTagHandler\ClientTagSpecification;
 use MWStake\MediaWiki\Component\GenericTagHandler\GenericTag;
 use MWStake\MediaWiki\Component\GenericTagHandler\ITagHandler;
 use MWStake\MediaWiki\Component\GenericTagHandler\MarkerType;
+use MWStake\MediaWiki\Component\InputProcessor\Processor\KeywordListValue;
 use MWStake\MediaWiki\Component\InputProcessor\Processor\KeywordValue;
 
 /**
- * Lists the open tasks of one type the current user is assigned to, from all namespaces
- * and all wikis. Which type is chosen by the droplet the tag is inserted with.
+ * Lists the open tasks the current user is assigned to, from all namespaces and all
+ * wikis. The "types" attribute restricts the list to the given types of task, as
+ * registered in the TaskTypeRegistry.
  */
 class MyTasks extends GenericTag {
 
-	public const TYPES = [
-		'task' => 'simple-tasks-task',
-		'workflow' => 'workflows-activity-',
-		'readconfirmation' => 'page-read-confirmation',
-	];
+	/**
+	 * @param TaskTypeRegistry $taskTypeRegistry
+	 */
+	public function __construct(
+		private readonly TaskTypeRegistry $taskTypeRegistry
+	) {
+	}
 
 	/**
 	 * @inheritDoc
@@ -56,17 +62,26 @@ class MyTasks extends GenericTag {
 	 * @inheritDoc
 	 */
 	public function getHandler( MediaWikiServices $services ): ITagHandler {
-		return new MyTasksHandler();
+		return new MyTasksHandler( $this->taskTypeRegistry );
 	}
 
 	/**
+	 * "type" is the single type of task the tag took before it could show several. It is
+	 * still honoured if "types" is not set, and the inspector replaces it with "types".
+	 *
 	 * @inheritDoc
 	 */
 	public function getParamDefinition(): ?array {
+		$keys = $this->taskTypeRegistry->getKeys();
+
 		return [
+			'types' => ( new KeywordListValue() )
+				->setKeywords( $keys )
+				->setListSeparator( ',' )
+				->setDefaultValue( [] ),
 			'type' => ( new KeywordValue() )
-				->setKeywords( array_keys( self::TYPES ) )
-				->setDefaultValue( 'task' ),
+				->setKeywords( $keys )
+				->setDefaultValue( '' ),
 		];
 	}
 
@@ -88,15 +103,20 @@ class MyTasks extends GenericTag {
 	}
 
 	/**
+	 * The types may bring styles of their own, e.g. for the editor placeholder
+	 *
 	 * @inheritDoc
 	 */
 	public function getResourceLoaderModuleStyles(): ?array {
-		return [ 'ext.unifiedTaskOverview.tag.mytasks.styles' ];
+		return array_merge(
+			[ 'ext.unifiedTaskOverview.tag.mytasks.styles' ],
+			$this->taskTypeRegistry->getStyleModules()
+		);
 	}
 
 	/**
 	 * The droplets insert the tag for a type of task each, and the inspector lets
-	 * editors pick a different one afterwards.
+	 * editors combine any of them in one list.
 	 *
 	 * @inheritDoc
 	 */
@@ -104,20 +124,18 @@ class MyTasks extends GenericTag {
 		$formSpec = new StandaloneFormSpecification();
 		$formSpec->setItems( [
 			[
-				'type' => 'dropdown',
-				'name' => 'type',
-				'label' => Message::newFromKey( 'unifiedtaskoverview-mytasks-attr-type-label' )->text(),
-				'value' => 'task',
-				'options' => array_map( static function ( string $key ): array {
-					// The following messages are used here:
-					// * unifiedtaskoverview-mytasks-type-task
-					// * unifiedtaskoverview-mytasks-type-workflow
-					// * unifiedtaskoverview-mytasks-type-readconfirmation
+				'type' => 'menutag_multiselect',
+				'name' => 'types',
+				'labelAlign' => 'top',
+				'label' => Message::newFromKey( 'unifiedtaskoverview-mytasks-attr-types-label' )->text(),
+				'help' => Message::newFromKey( 'unifiedtaskoverview-mytasks-attr-types-help' )->text(),
+				'options' => array_values( array_map( static function ( TaskType $type ): array {
 					return [
-						'data' => $key,
-						'label' => Message::newFromKey( "unifiedtaskoverview-mytasks-type-$key" )->text(),
+						'data' => $type->key,
+						'label' => $type->getLabel()->text(),
 					];
-				}, array_keys( self::TYPES ) ),
+				}, $this->taskTypeRegistry->getTypes() ) ),
+				'widget_allowArbitrary' => false,
 				'widget_$overlay' => true,
 			],
 		] );
