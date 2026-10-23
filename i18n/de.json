@@ -20,12 +20,7 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "Namensraum",
 	"unifiedtaskoverview-mytasks-column-description": "Beschreibung",
 	"unifiedtaskoverview-mytasks-column-instance": "Wiki",
-	"unifiedtaskoverview-droplet-mytasks-task": "Meine offenen Aufgaben",
-	"unifiedtaskoverview-droplet-mytasks-task-desc": "Zeigt alle offenen Aufgaben, die dem angemeldeten Benutzer zugewiesen sind.",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation": "Meine offenen Lesebestätigungen",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation-desc": "Zeigt alle offenen Lesebestätigungen, die dem angemeldeten Benutzer zugewiesen sind.",
-	"unifiedtaskoverview-mytasks-attr-type-label": "Typ",
-	"unifiedtaskoverview-mytasks-type-task": "Aufgaben",
-	"unifiedtaskoverview-mytasks-type-workflow": "Workflows",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Lesebestätigungen"
+	"unifiedtaskoverview-mytasks-attr-types-label": "Anzeigen",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Wähle aus, welche Arten von Aufgaben die Liste anzeigt. Leer lassen, um alle Arten anzuzeigen.",
+	"unifiedtaskoverview-mytasks-column-type": "Typ"
 }

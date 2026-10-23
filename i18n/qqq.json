@@ -24,12 +24,7 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "Header of the column showing the namespace of the page a task belongs to, in the <code>&lt;mytasks&gt;</code> tag.\n{{Identical|Namespace}}",
 	"unifiedtaskoverview-mytasks-column-description": "Header of the task description column of the <code>&lt;mytasks&gt;</code> tag.\n{{Identical|Description}}",
 	"unifiedtaskoverview-mytasks-column-instance": "Header of the column showing the wiki a task originates from, in the <code>&lt;mytasks&gt;</code> tag.\n{{Identical|Wiki}}",
-	"unifiedtaskoverview-droplet-mytasks-task": "Name of the droplet inserting the <code>&lt;mytasks&gt;</code> tag for tasks, shown in the content droplet list.",
-	"unifiedtaskoverview-droplet-mytasks-task-desc": "Description of the droplet inserting the <code>&lt;mytasks&gt;</code> tag for tasks.",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation": "Name of the droplet inserting the <code>&lt;mytasks&gt;</code> tag for read confirmations, shown in the content droplet list.",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation-desc": "Description of the droplet inserting the <code>&lt;mytasks&gt;</code> tag for read confirmations.",
-	"unifiedtaskoverview-mytasks-attr-type-label": "Label of the field choosing the type of task the <code>&lt;mytasks&gt;</code> tag lists, in the tag inspector.\n{{Identical|Type}}",
-	"unifiedtaskoverview-mytasks-type-task": "Option of the type field of the <code>&lt;mytasks&gt;</code> tag: the tasks of SimpleTasks.",
-	"unifiedtaskoverview-mytasks-type-workflow": "Option of the type field of the <code>&lt;mytasks&gt;</code> tag: the activities of Workflows.",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Option of the type field of the <code>&lt;mytasks&gt;</code> tag: the read confirmations of PageReadConfirmations."
+	"unifiedtaskoverview-mytasks-attr-types-label": "Label of the field choosing the types of task the <code>&lt;mytasks&gt;</code> tag lists, in the tag inspector.\n{{Identical|Show}}",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Help text of the field choosing the types of task the <code>&lt;mytasks&gt;</code> tag lists, in the tag inspector.",
+	"unifiedtaskoverview-mytasks-column-type": "Header of the column showing the type of a task, in the <code>&lt;mytasks&gt;</code> tag. Only shown if the list shows more than one type.\n{{Identical|Type}}"
 }

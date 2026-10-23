@@ -3,31 +3,30 @@ ext.unifiedTaskOverview = ext.unifiedTaskOverview || {};
 ext.unifiedTaskOverview.ui = ext.unifiedTaskOverview.ui || {};
 
 /**
- * Prefix the tasks of each type are registered with. The list of the REST endpoint
- * holds every kind of task, so each list keeps the ones of its own type only.
- *
- * Kept in step with MyTasks::TYPES.
+ * Types of task registered by the integrating extensions, see TaskTypeRegistry. The list
+ * of the REST endpoint holds every kind of task, so each list keeps the ones of the types
+ * it shows only.
  *
  * @type {Object}
  */
-const TYPE_PREFIXES = {
-	task: 'simple-tasks-task',
-	workflow: 'workflows-activity-',
-	readconfirmation: 'page-read-confirmation'
-};
+const TYPES = require( './types.json' );
 
 /**
- * List of the open tasks of one type of the current user, shown by the <mytasks> tag.
+ * List of the open tasks of the current user, shown by the <mytasks> tag.
  *
  * @param {Object} cfg Config, "items" holds the tasks as delivered by the
- *  "unifiedtaskoverview/list" REST endpoint, "type" the type of task to show
+ *  "unifiedtaskoverview/list" REST endpoint, "types" the types of task to show - all
+ *  of them if empty
  */
 ext.unifiedTaskOverview.ui.MyTasksGrid = function ( cfg ) {
 	cfg = Object.assign( { padded: true, expanded: false }, cfg || {} );
 
 	ext.unifiedTaskOverview.ui.MyTasksGrid.parent.call( this, cfg );
 
-	this.type = cfg.type || 'task';
+	this.types = ( cfg.types || [] ).filter( ( type ) => !!TYPES[ type ] );
+	if ( this.types.length === 0 ) {
+		this.types = Object.keys( TYPES );
+	}
 	this.items = ( cfg.items || [] ).filter( ( item ) => this.isOfType( item ) );
 	this.$element.addClass( 'uto-mytasks-grid' );
 
@@ -94,6 +93,16 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.makeColumns = function () {
 		maxLabelLength: 100
 	};
 
+	// Only needed if the list mixes types
+	if ( this.types.length > 1 ) {
+		columns.taskType = {
+			headerText: mw.message( 'unifiedtaskoverview-mytasks-column-type' ).text(),
+			type: 'text',
+			sortable: true,
+			filter: { type: 'list', list: this.getTypeLabels() }
+		};
+	}
+
 	return columns;
 };
 
@@ -106,6 +115,7 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.makeRows = function () {
 	return items.map( ( item ) => {
 		const source = item.source || {};
 		return {
+			taskType: this.getTypeLabel( item ),
 			page: this.getPageLabel( item ),
 			namespace: item.namespace || '',
 			url: item.url,
@@ -119,14 +129,15 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.makeRows = function () {
 /**
  * Page a task belongs to.
  *
- * Descriptors are headed by the page they refer to, except for tasks of SimpleTasks,
- * which are headed by the task itself - those are named by the page stored with them.
+ * Descriptors are headed by the page they refer to, except for types registered with
+ * "headerIsTask", which are headed by the task itself - those are named by the page stored
+ * with them.
  *
  * @param {Object} item
  * @return {string}
  */
 ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getPageLabel = function ( item ) {
-	if ( this.headerIsTask() ) {
+	if ( this.headerIsTask( item ) ) {
 		return item.page_name || item.page_title || '';
 	}
 
@@ -135,7 +146,7 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getPageLabel = function ( item 
 
 /**
  * Description of a task: the task itself, if the header does not already name it, its
- * subheader ("Read confirmation required", the due date, ...) and the details of the
+ * subheader (what is asked of the user, the due date, ...) and the details of the
  * task, if it provides any.
  *
  * @param {Object} item
@@ -143,13 +154,13 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getPageLabel = function ( item 
  */
 ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.makeDescription = function ( item ) {
 	const parts = [];
-	if ( this.headerIsTask() ) {
+	if ( this.headerIsTask( item ) ) {
 		parts.push( this.toPlainText( item.header ) );
 	}
 	if ( item.subheader ) {
 		parts.push( this.toPlainText( item.subheader ) );
 	}
-	if ( item.body && !this.headerIsTask() ) {
+	if ( item.body && !this.headerIsTask( item ) ) {
 		parts.push( this.toPlainText( item.body ) );
 	}
 
@@ -157,20 +168,58 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.makeDescription = function ( it
 };
 
 /**
- * @return {boolean} Whether the header of the tasks names the task and not its page
+ * @param {Object} item
+ * @return {boolean} Whether the header of the task names the task and not its page
  */
-ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.headerIsTask = function () {
-	return this.type === 'task';
+ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.headerIsTask = function ( item ) {
+	const type = this.getType( item );
+	return !!type && TYPES[ type ].headerIsTask;
 };
 
 /**
  * @param {Object} item
- * @return {boolean} Whether the task is of the type the list shows
+ * @return {string|null} Key of the type of the task, null if it is of no registered type
+ */
+ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getType = function ( item ) {
+	for ( const type in TYPES ) {
+		if ( TYPES[ type ].prefixes.some( ( prefix ) => item.type.indexOf( prefix ) === 0 ) ) {
+			return type;
+		}
+	}
+
+	return null;
+};
+
+/**
+ * @param {Object} item
+ * @return {boolean} Whether the task is of one of the types the list shows
  */
 ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.isOfType = function ( item ) {
-	const prefix = TYPE_PREFIXES[ this.type ];
+	return this.types.includes( this.getType( item ) );
+};
 
-	return !!prefix && item.type.indexOf( prefix ) === 0;
+/**
+ * @param {Object} item
+ * @return {string}
+ */
+ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getTypeLabel = function ( item ) {
+	const type = this.getType( item );
+	return type ? TYPES[ type ].itemLabel : '';
+};
+
+/**
+ * @return {Array} Distinct types of all tasks, for the type filter
+ */
+ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getTypeLabels = function () {
+	const labels = [];
+	this.items.forEach( ( item ) => {
+		const label = this.getTypeLabel( item );
+		if ( !labels.includes( label ) ) {
+			labels.push( label );
+		}
+	} );
+
+	return labels.sort();
 };
 
 /**
@@ -248,3 +297,5 @@ ext.unifiedTaskOverview.ui.MyTasksGrid.prototype.getInstances = function () {
 
 	return instances.map( ( instance ) => instance.name );
 };
+
+module.exports = ext.unifiedTaskOverview.ui.MyTasksGrid;
