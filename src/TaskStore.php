@@ -73,7 +73,7 @@ final class TaskStore {
 				type: $row->uto_type,
 				pageNamespace:  (int)$row->uto_page_namespace,
 				pageTitle: $row->uto_page_title,
-				created: \DateTime::createFromFormat( 'YmdHis', $row->uto_since ),
+				created: \DateTime::createFromFormat( 'YmdHis', wfTimestamp( TS_MW, $row->uto_since ) ),
 				wikiId: $row->uto_wiki_id,
 				data: unserialize( $row->uto_data )
 			);
