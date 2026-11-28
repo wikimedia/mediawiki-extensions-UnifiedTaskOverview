@@ -29,5 +29,10 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "Type",
 	"unifiedtaskoverview-mytasks-type-task": "Tasks",
 	"unifiedtaskoverview-mytasks-type-workflow": "Workflows",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Read confirmations"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "Read confirmations",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Show",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Select which kinds of tasks to show in the list. Leave empty to show all kinds.",
+	"unifiedtaskoverview-mytasks-column-type": "Type",
+	"unifiedtaskoverview-label-no-results": "No tasks found.",
+	"unifiedtaskoverview-label-no-results-description": "No tasks match your search. Check the spelling or try a different search term."
 }

@@ -27,5 +27,10 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "Typ",
 	"unifiedtaskoverview-mytasks-type-task": "Aufgaben",
 	"unifiedtaskoverview-mytasks-type-workflow": "Workflows",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Lesebestätigungen"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "Lesebestätigungen",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Anzeigen",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Wähle aus, welche Arten von Aufgaben die Liste anzeigt. Leer lassen, um alle Arten anzuzeigen.",
+	"unifiedtaskoverview-mytasks-column-type": "Typ",
+	"unifiedtaskoverview-label-no-results": "Keine Aufgaben gefunden.",
+	"unifiedtaskoverview-label-no-results-description": "Keine Aufgaben stimmen mit dem Suchbegriff überein. {{#FORMAL:Überprüfe|Überprüfen Sie}} die Schreibweise oder {{#FORMAL:versuche|versuchen Sie}} einen anderen Suchbegriff."
 }
