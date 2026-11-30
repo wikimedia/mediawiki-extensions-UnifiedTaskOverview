@@ -19,5 +19,7 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "이름공간",
 	"unifiedtaskoverview-mytasks-column-description": "설명",
 	"unifiedtaskoverview-mytasks-column-instance": "위키",
-	"unifiedtaskoverview-mytasks-attr-type-label": "유형"
+	"unifiedtaskoverview-mytasks-attr-types-label": "보이기",
+	"unifiedtaskoverview-mytasks-attr-types-help": "목록에 표시할 작업 유형을 선택합니다. 모든 유형을 표시하려면 비워 두세요.",
+	"unifiedtaskoverview-mytasks-column-type": "유형"
 }

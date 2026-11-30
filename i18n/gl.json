@@ -21,12 +21,7 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "Espazo de nomes",
 	"unifiedtaskoverview-mytasks-column-description": "Descrición",
 	"unifiedtaskoverview-mytasks-column-instance": "Wiki",
-	"unifiedtaskoverview-droplet-mytasks-task": "As miñas tarefas abertas",
-	"unifiedtaskoverview-droplet-mytasks-task-desc": "Mostra todas as tarefas abertas ás que está asignado o usuario actual.",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation": "As miñas confirmacións de lectura abertas",
-	"unifiedtaskoverview-droplet-mytasks-readconfirmation-desc": "Mostra todas as confirmacións de lectura abertas ás que está asignado o usuario actual.",
-	"unifiedtaskoverview-mytasks-attr-type-label": "Tipo",
-	"unifiedtaskoverview-mytasks-type-task": "Tarefas",
-	"unifiedtaskoverview-mytasks-type-workflow": "Fluxos de traballo",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Confirmacións de lectura"
+	"unifiedtaskoverview-mytasks-attr-types-label": "Tipos de tarefas",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Restrinxir a lista a estes tipos de tarefas. Déixaa en branco para mostrar todos os tipos.",
+	"unifiedtaskoverview-mytasks-column-type": "Tipo"
 }
