@@ -8,5 +8,9 @@
 	"unifiedtaskoverview": "Moja opravila",
 	"unifiedtaskoverview-label-no-task": "Trenutno ni razpoložljivih opravil.",
 	"unifiedtaskoverview-personal-url-my-tasks": "Opravila",
-	"unifiedtaskoverview-search-placeholder": "Iskanje"
+	"unifiedtaskoverview-search-placeholder": "Iskanje",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Prikaži",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Izberite, katere vrste opravil želite prikazati na seznamu. Za prikaz vseh vrst pustite polje prazno.",
+	"unifiedtaskoverview-label-no-results": "Ni najdenih nalog.",
+	"unifiedtaskoverview-label-no-results-description": "Vašemu iskanju ne ustreza nobena naloga. Preverite črkovanje ali poskusite z drugačnim iskalnim izrazom."
 }

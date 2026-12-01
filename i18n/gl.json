@@ -28,5 +28,8 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "Tipo",
 	"unifiedtaskoverview-mytasks-type-task": "Tarefas",
 	"unifiedtaskoverview-mytasks-type-workflow": "Fluxos de traballo",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Confirmacións de lectura"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "Confirmacións de lectura",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Tipos de tarefas",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Restrinxir a lista a estes tipos de tarefas. Déixaa en branco para mostrar todos os tipos.",
+	"unifiedtaskoverview-mytasks-column-type": "Tipo"
 }
