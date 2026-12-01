@@ -28,5 +28,6 @@
 	"unifiedtaskoverview-droplet-mytasks-readconfirmation": "زما پرانېستې لوست تاييدونې",
 	"unifiedtaskoverview-droplet-mytasks-readconfirmation-desc": "ټولې هغه پرانېستې لوست تاييدونې چې اوسني کارن ته سپارل شوې دي، ښکاره کوي.",
 	"unifiedtaskoverview-mytasks-type-task": "کاردندې",
-	"unifiedtaskoverview-mytasks-type-workflow": "کاري‌بهيرونه"
+	"unifiedtaskoverview-mytasks-type-workflow": "کاري‌بهيرونه",
+	"unifiedtaskoverview-mytasks-column-type": "ډول"
 }
