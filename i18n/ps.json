@@ -28,5 +28,6 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "ډول",
 	"unifiedtaskoverview-mytasks-type-task": "کاردندې",
 	"unifiedtaskoverview-mytasks-type-workflow": "کاري‌بهيرونه",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "د لوستلو تاييدونې"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "د لوستلو تاييدونې",
+	"unifiedtaskoverview-mytasks-column-type": "ډول"
 }
