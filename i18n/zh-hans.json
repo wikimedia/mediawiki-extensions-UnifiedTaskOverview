@@ -24,7 +24,9 @@
 	"unifiedtaskoverview-mytasks-column-namespace": "命名空间",
 	"unifiedtaskoverview-mytasks-column-description": "描述",
 	"unifiedtaskoverview-mytasks-column-instance": "wiki",
-	"unifiedtaskoverview-mytasks-attr-types-label": "任务类型",
-	"unifiedtaskoverview-mytasks-attr-types-help": "将列表限制为这些任务类型。留空则显示所有类型。",
-	"unifiedtaskoverview-mytasks-column-type": "类型"
+	"unifiedtaskoverview-mytasks-attr-types-label": "显示",
+	"unifiedtaskoverview-mytasks-attr-types-help": "选择要在列表中显示的任务类型。留空则显示所有类型。",
+	"unifiedtaskoverview-mytasks-column-type": "类型",
+	"unifiedtaskoverview-label-no-results": "找不到任务。",
+	"unifiedtaskoverview-label-no-results-description": "没有与您搜索匹配的任务。请检查拼写或尝试其他搜索词。"
 }
