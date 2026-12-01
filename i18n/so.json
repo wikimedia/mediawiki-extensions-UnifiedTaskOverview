@@ -28,5 +28,10 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "Nooca",
 	"unifiedtaskoverview-mytasks-type-task": "Hawlaha",
 	"unifiedtaskoverview-mytasks-type-workflow": "Habraacyada",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "Xaqiijinnada akhriska"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "Xaqiijinnada akhriska",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Muuji",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Dooro noocyada hawlaha lagu muujinayo liiska. Madhan uga tag si loo muujiyo dhammaan noocyada.",
+	"unifiedtaskoverview-mytasks-column-type": "Nooca",
+	"unifiedtaskoverview-label-no-results": "Wax hawlo ah lama helin.",
+	"unifiedtaskoverview-label-no-results-description": "Ma jiraan hawlo ku habboon raadintaada. Hubi higgaadda ama isku day eray kale oo raadis ah."
 }

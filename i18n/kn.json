@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
+			"Srt123",
 			"Vishwanatha Badikana"
 		]
 	},
-	"unifiedtaskoverview-mytasks-title": "ನನ್ನ ಮುಕ್ತ ಕಾರ್ಯಗಳು"
+	"unifiedtaskoverview-mytasks-title": "ನನ್ನ ಮುಕ್ತ ಕಾರ್ಯಗಳು",
+	"unifiedtaskoverview-mytasks-attr-types-label": "ತೋರಿಸು",
+	"unifiedtaskoverview-mytasks-attr-types-help": "ಈ ಕಾರ್ಯ ಪ್ರಕಾರಗಳಿಗೆ ಪಟ್ಟಿಯನ್ನು ಸೀಮಿತಗೊಳಿಸಿ. ಎಲ್ಲಾ ಪ್ರಕಾರಗಳನ್ನು ತೋರಿಸಲು ಖಾಲಿ ಬಿಡಿ."
 }

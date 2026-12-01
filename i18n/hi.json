@@ -8,5 +8,6 @@
 	"unifiedtaskoverview-filter-all": "सब कुछ",
 	"unifiedtaskoverview-mytasks-column-page": "पृष्ठ",
 	"unifiedtaskoverview-mytasks-column-namespace": "नामस्थान",
-	"unifiedtaskoverview-mytasks-attr-type-label": "प्रकार"
+	"unifiedtaskoverview-mytasks-attr-type-label": "प्रकार",
+	"unifiedtaskoverview-mytasks-column-type": "प्रकार"
 }

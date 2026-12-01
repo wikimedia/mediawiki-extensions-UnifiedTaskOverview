@@ -31,5 +31,8 @@
 	"unifiedtaskoverview-mytasks-attr-type-label": "类型",
 	"unifiedtaskoverview-mytasks-type-task": "任务",
 	"unifiedtaskoverview-mytasks-type-workflow": "工作流",
-	"unifiedtaskoverview-mytasks-type-readconfirmation": "阅读确认"
+	"unifiedtaskoverview-mytasks-type-readconfirmation": "阅读确认",
+	"unifiedtaskoverview-mytasks-attr-types-label": "任务类型",
+	"unifiedtaskoverview-mytasks-attr-types-help": "将列表限制为这些任务类型。留空则显示所有类型。",
+	"unifiedtaskoverview-mytasks-column-type": "类型"
 }
