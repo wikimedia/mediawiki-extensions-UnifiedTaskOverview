@@ -29,7 +29,9 @@
 	"unifiedtaskoverview-mytasks-type-task": "Tarefas",
 	"unifiedtaskoverview-mytasks-type-workflow": "Fluxos de traballo",
 	"unifiedtaskoverview-mytasks-type-readconfirmation": "Confirmacións de lectura",
-	"unifiedtaskoverview-mytasks-attr-types-label": "Tipos de tarefas",
-	"unifiedtaskoverview-mytasks-attr-types-help": "Restrinxir a lista a estes tipos de tarefas. Déixaa en branco para mostrar todos os tipos.",
-	"unifiedtaskoverview-mytasks-column-type": "Tipo"
+	"unifiedtaskoverview-mytasks-attr-types-label": "Mostrar",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Seleccionar que tipos de tarefas mostrar na lista. Déixaa en branco para mostrar todos os tipos.",
+	"unifiedtaskoverview-mytasks-column-type": "Tipo",
+	"unifiedtaskoverview-label-no-results": "Non se atopou ningunha tarefa.",
+	"unifiedtaskoverview-label-no-results-description": "Non hai ningunha tarefa que coincida coa túa procura. Comproba a ortografía ou utiliza outro termo de busca."
 }
