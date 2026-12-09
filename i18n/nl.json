@@ -28,7 +28,7 @@
 	"unifiedtaskoverview-mytasks-type-task": "Taken",
 	"unifiedtaskoverview-mytasks-type-workflow": "Werkstromen",
 	"unifiedtaskoverview-mytasks-type-readconfirmation": "Leesbevestigingen",
-	"unifiedtaskoverview-mytasks-attr-types-label": "Taaktypen",
-	"unifiedtaskoverview-mytasks-attr-types-help": "Beperk de lijst tot deze taaktypen. Laat dit veld leeg om alle typen weer te geven.",
+	"unifiedtaskoverview-mytasks-attr-types-label": "Weergeven",
+	"unifiedtaskoverview-mytasks-attr-types-help": "Kies welke soorten taken u in de lijst wilt weergeven. Laat leeg om alle soorten te tonen.",
 	"unifiedtaskoverview-mytasks-column-type": "Type"
 }
