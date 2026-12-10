@@ -1,0 +1,191 @@
+{
+	"comment": "Add uto_actor_id column to uto_tasks",
+	"before": {
+		"name": "uto_tasks",
+		"columns": [
+			{
+				"name": "uto_task_id",
+				"type": "binary",
+				"options": {
+					"length": 128,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_page_namespace",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_page_title",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_user_id",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_type",
+				"type": "string",
+				"options": {
+					"length": 64,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_since",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_wiki_id",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_data",
+				"type": "text",
+				"options": {
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "uto_unique",
+				"columns": [
+					"uto_task_id",
+					"uto_wiki_id",
+					"uto_user_id"
+				],
+				"unique": true
+			},
+			{
+				"name": "uto_user_lookup",
+				"columns": [
+					"uto_user_id"
+				],
+				"unique": false
+			}
+		],
+		"pk": []
+	},
+	"after": {
+		"name": "uto_tasks",
+		"columns": [
+			{
+				"name": "uto_task_id",
+				"type": "binary",
+				"options": {
+					"length": 128,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_page_namespace",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_page_title",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_user_id",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_actor_id",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "uto_type",
+				"type": "string",
+				"options": {
+					"length": 64,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_since",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_wiki_id",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "uto_data",
+				"type": "text",
+				"options": {
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "uto_unique",
+				"columns": [
+					"uto_task_id",
+					"uto_wiki_id",
+					"uto_user_id"
+				],
+				"unique": true
+			},
+			{
+				"name": "uto_user_lookup",
+				"columns": [
+					"uto_user_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "uto_actor_lookup",
+				"columns": [
+					"uto_actor_id"
+				],
+				"unique": false
+			}
+		],
+		"pk": []
+	}
+}
