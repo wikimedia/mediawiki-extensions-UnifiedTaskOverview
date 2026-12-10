@@ -7,6 +7,7 @@ CREATE TABLE /*_*/uto_tasks (
   uto_page_namespace INT UNSIGNED NOT NULL,
   uto_page_title VARCHAR(255) NOT NULL,
   uto_user_id INT UNSIGNED NOT NULL,
+  uto_actor_id BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   uto_type VARCHAR(64) NOT NULL,
   uto_since BINARY(14) NOT NULL,
   uto_wiki_id VARCHAR(255) NOT NULL,
@@ -14,5 +15,6 @@ CREATE TABLE /*_*/uto_tasks (
   UNIQUE INDEX uto_unique (
     uto_task_id, uto_wiki_id, uto_user_id
   ),
-  INDEX uto_user_lookup (uto_user_id)
+  INDEX uto_user_lookup (uto_user_id),
+  INDEX uto_actor_lookup (uto_actor_id)
 ) /*$wgDBTableOptions*/;

@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\UnifiedTaskOverview;
 
 use InvalidArgumentException;
 use MediaWiki\Page\PageIdentity;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\WikiMap\WikiMap;
 use Psr\Log\LoggerInterface;
@@ -17,10 +18,12 @@ final class TaskStore {
 	/**
 	 * @param IConnectionProvider $connectionProvider
 	 * @param LoggerInterface $logger
+	 * @param ActorNormalization $actorNormalization
 	 */
 	public function __construct(
 		private readonly IConnectionProvider $connectionProvider,
-		private readonly LoggerInterface $logger
+		private readonly LoggerInterface $logger,
+		private readonly ActorNormalization $actorNormalization
 	) {
 	}
 
@@ -33,10 +36,14 @@ final class TaskStore {
 	public function storeTask( ITaskDescriptor $descriptor, UserIdentity $forUser ): void {
 		$taskId = $this->makeTaskId( $descriptor );
 		try {
-			if ( $this->has( $taskId, $forUser ) ) {
-				$this->update( $descriptor, $taskId, $forUser );
+			$actorId = $forUser->isRegistered() ?
+				$this->actorNormalization->acquireActorId(
+					$forUser, $this->connectionProvider->getPrimaryDatabase()
+				) : 0;
+			if ( $this->has( $taskId, $actorId ) ) {
+				$this->update( $descriptor, $taskId, $forUser, $actorId );
 			} else {
-				$this->insert( $descriptor, $taskId, $forUser );
+				$this->insert( $descriptor, $taskId, $forUser, $actorId );
 			}
 		} catch ( Throwable $e ) {
 			$this->logger->error( "Failed to store task $taskId for user {$forUser->getName()}: {$e->getMessage()}" );
@@ -49,6 +56,10 @@ final class TaskStore {
 	 * @return array|StoredTask[]
 	 */
 	public function getTasksForUser( UserIdentity $forUser ): array {
+		$actorId = $this->findActorId( $forUser );
+		if ( $actorId === null ) {
+			return [];
+		}
 		$rows = $this->connectionProvider->getReplicaDatabase()->newSelectQueryBuilder()
 			->table( self::TABLE_NAME )
 			->fields( [
@@ -61,7 +72,7 @@ final class TaskStore {
 				'uto_page_title'
 			] )
 			->where( [
-				'uto_user_id' => $forUser->getId()
+				'uto_actor_id' => $actorId
 			] )
 			->caller( __METHOD__ )
 			->fetchResultSet();
@@ -87,13 +98,17 @@ final class TaskStore {
 	 * @return int
 	 */
 	public function countTasksForUser( UserIdentity $forUser ): int {
+		$actorId = $this->findActorId( $forUser );
+		if ( $actorId === null ) {
+			return 0;
+		}
 		return (int)$this->connectionProvider->getReplicaDatabase()->newSelectQueryBuilder()
 			->table( self::TABLE_NAME )
 			->fields( [
 				'COUNT(*) AS task_count'
 			] )
 			->where( [
-				'uto_user_id' => $forUser->getId()
+				'uto_actor_id' => $actorId
 			] )
 			->caller( __METHOD__ )
 			->fetchField();
@@ -108,10 +123,15 @@ final class TaskStore {
 	public function deleteTask( ITaskDescriptor $descriptor, UserIdentity $forUser ): void {
 		try {
 			$id = $this->makeTaskId( $descriptor );
-			$this->connectionProvider->getPrimaryDatabase()->newDeleteQueryBuilder()
+			$db = $this->connectionProvider->getPrimaryDatabase();
+			$actorId = $this->actorNormalization->findActorId( $forUser, $db );
+			if ( $actorId === null ) {
+				return;
+			}
+			$db->newDeleteQueryBuilder()
 				->table( self::TABLE_NAME )
 				->where( [
-					'uto_user_id' => $forUser->getId(),
+					'uto_actor_id' => $actorId,
 					'uto_task_id' => $id
 				] )
 				->caller( __METHOD__ )
@@ -177,19 +197,26 @@ final class TaskStore {
 	}
 
 	/**
+	 * @param UserIdentity $user
+	 * @return int|null
+	 */
+	private function findActorId( UserIdentity $user ): ?int {
+		return $this->actorNormalization->findActorId( $user, $this->connectionProvider->getReplicaDatabase() );
+	}
+
+	/**
 	 * @param string $id
-	 * @param UserIdentity $forUser
+	 * @param int $actorId
 	 * @return bool
 	 */
-	private function has( string $id, UserIdentity $forUser ): bool {
+	private function has( string $id, int $actorId ): bool {
 		$dbr = $this->connectionProvider->getPrimaryDatabase();
-		$userId = $forUser->getId();
 
 		return $dbr->newSelectQueryBuilder()
 			->table( static::TABLE_NAME )
 			->fields( [ 'uto_task_id' ] )
 			->where( [
-				'uto_user_id' => $userId,
+				'uto_actor_id' => $actorId,
 				'uto_task_id' => $id
 			] )
 			->caller( __METHOD__ )
@@ -200,16 +227,19 @@ final class TaskStore {
 	 * @param ITaskDescriptor $descriptor
 	 * @param string $taskId
 	 * @param UserIdentity $forUser
+	 * @param int $actorId
 	 * @return void
 	 */
-	private function update( ITaskDescriptor $descriptor, string $taskId, UserIdentity $forUser ): void {
+	private function update(
+		ITaskDescriptor $descriptor, string $taskId, UserIdentity $forUser, int $actorId
+	): void {
 		$row = $this->getTaskRowData( $descriptor, $forUser );
 
 		$this->connectionProvider->getPrimaryDatabase()->newUpdateQueryBuilder()
 			->table( self::TABLE_NAME )
 			->set( $row )
 			->where( [
-				'uto_user_id' => $forUser->getId(),
+				'uto_actor_id' => $actorId,
 				'uto_task_id' => $taskId,
 			] )
 			->caller( __METHOD__ )
@@ -220,15 +250,19 @@ final class TaskStore {
 	 * @param ITaskDescriptor $descriptor
 	 * @param string $taskId
 	 * @param UserIdentity $forUser
+	 * @param int $actorId
 	 * @return void
 	 */
-	private function insert( ITaskDescriptor $descriptor, string $taskId, UserIdentity $forUser ): void {
+	private function insert(
+		ITaskDescriptor $descriptor, string $taskId, UserIdentity $forUser, int $actorId
+	): void {
 		$db = $this->connectionProvider->getPrimaryDatabase();
 
 		$row = $this->getTaskRowData( $descriptor, $forUser );
 		$row['uto_task_id'] = $taskId;
 		$row['uto_wiki_id'] = WikiMap::getCurrentWikiId();
 		$row['uto_user_id'] = $forUser->getId();
+		$row['uto_actor_id'] = $actorId;
 		$row['uto_since'] = $db->timestamp();
 
 		$db->newInsertQueryBuilder()

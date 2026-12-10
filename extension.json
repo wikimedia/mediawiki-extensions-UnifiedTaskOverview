@@ -39,6 +39,9 @@
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\UnifiedTaskOverview\\": "src/"
 	},
+	"AutoloadClasses": {
+		"PopulateUtoTasksActor": "maintenance/PopulateUtoTasksActor.php"
+	},
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"
 	],

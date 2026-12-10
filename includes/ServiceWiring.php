@@ -10,7 +10,8 @@ return [
 	'UnifiedTaskOverview.TaskStore' => static function ( MediaWikiServices $services ): TaskStore {
 		return new TaskStore(
 			$services->getConnectionProvider(),
-			LoggerFactory::getInstance( 'UnifiedTaskOverview' )
+			LoggerFactory::getInstance( 'UnifiedTaskOverview' ),
+			$services->getActorNormalization()
 		);
 	},
 	'UnifiedTaskOverview.TaskTypeRegistry' => static function ( MediaWikiServices $services ): TaskTypeRegistry {

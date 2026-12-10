@@ -7,6 +7,7 @@ CREATE TABLE /*_*/uto_tasks (
   uto_page_namespace INTEGER UNSIGNED NOT NULL,
   uto_page_title VARCHAR(255) NOT NULL,
   uto_user_id INTEGER UNSIGNED NOT NULL,
+  uto_actor_id BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   uto_type VARCHAR(64) NOT NULL,
   uto_since BLOB NOT NULL,
   uto_wiki_id VARCHAR(255) NOT NULL,
@@ -18,3 +19,5 @@ CREATE UNIQUE INDEX uto_unique ON /*_*/uto_tasks (
 );
 
 CREATE INDEX uto_user_lookup ON /*_*/uto_tasks (uto_user_id);
+
+CREATE INDEX uto_actor_lookup ON /*_*/uto_tasks (uto_actor_id);

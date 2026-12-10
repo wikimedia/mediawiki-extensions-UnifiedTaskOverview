@@ -6,6 +6,7 @@ use MediaWiki\Extension\UnifiedTaskOverview\ITaskDescriptor;
 use MediaWiki\Extension\UnifiedTaskOverview\TaskStore;
 use MediaWiki\Language\RawMessage;
 use MediaWiki\Title\Title;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\WikiMap\WikiMap;
 use PHPUnit\Framework\TestCase;
@@ -39,6 +40,7 @@ class TaskStoreTest extends TestCase {
 			->with( $this->callback( static function ( array $row ) use ( $taskId ) {
 				return $row['uto_task_id'] === $taskId
 					&& $row['uto_user_id'] === 10
+					&& $row['uto_actor_id'] === 20
 					&& $row['uto_wiki_id'] === WikiMap::getCurrentWikiId()
 					&& $row['uto_type'] === 'task-type'
 					&& $row['uto_page_namespace'] === NS_MAIN
@@ -60,7 +62,7 @@ class TaskStoreTest extends TestCase {
 		$logger = $this->createMock( LoggerInterface::class );
 		$logger->expects( $this->never() )->method( 'error' );
 
-		$store = new TaskStore( $provider, $logger );
+		$store = new TaskStore( $provider, $logger, $this->makeActorNormalization() );
 		$store->storeTask( $descriptor, $user );
 	}
 
@@ -85,7 +87,7 @@ class TaskStoreTest extends TestCase {
 					&& is_string( $row['uto_data'] );
 			} ) )->willReturnSelf();
 		$updateBuilder->expects( $this->once() )->method( 'where' )->with( [
-			'uto_user_id' => 10,
+			'uto_actor_id' => 20,
 			'uto_task_id' => $taskId,
 		] )->willReturnSelf();
 		$updateBuilder->method( 'caller' )->willReturnSelf();
@@ -101,7 +103,7 @@ class TaskStoreTest extends TestCase {
 		$logger = $this->createMock( LoggerInterface::class );
 		$logger->expects( $this->never() )->method( 'error' );
 
-		$store = new TaskStore( $provider, $logger );
+		$store = new TaskStore( $provider, $logger, $this->makeActorNormalization() );
 		$store->storeTask( $descriptor, $user );
 	}
 
@@ -122,7 +124,7 @@ class TaskStoreTest extends TestCase {
 		$logger->expects( $this->once() )->method( 'error' )
 			->with( $this->stringContains( 'Failed to store task' ) );
 
-		$store = new TaskStore( $provider, $logger );
+		$store = new TaskStore( $provider, $logger, $this->makeActorNormalization() );
 
 		$this->expectException( RuntimeException::class );
 		$store->storeTask( $descriptor, $user );
@@ -144,7 +146,15 @@ class TaskStoreTest extends TestCase {
 		$user = $this->createMock( UserIdentity::class );
 		$user->method( 'getId' )->willReturn( $id );
 		$user->method( 'getName' )->willReturn( $name );
+		$user->method( 'isRegistered' )->willReturn( $id > 0 );
 		return $user;
+	}
+
+	private function makeActorNormalization(): ActorNormalization {
+		$actorNormalization = $this->createMock( ActorNormalization::class );
+		$actorNormalization->method( 'acquireActorId' )->willReturn( 20 );
+		$actorNormalization->method( 'findActorId' )->willReturn( 20 );
+		return $actorNormalization;
 	}
 
 	private function makeDescriptor(): ITaskDescriptor {
