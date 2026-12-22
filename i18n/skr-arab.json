@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"unifiedtaskoverview-filter-all": "ہر شئے",
@@ -11,5 +12,19 @@
 	"unifiedtaskoverview-mytasks-column-description": "تفصیل",
 	"unifiedtaskoverview-mytasks-column-instance": "وکی",
 	"unifiedtaskoverview-mytasks-attr-types-label": "ݙِکھاؤ",
-	"unifiedtaskoverview-mytasks-column-type": "قسم"
+	"unifiedtaskoverview-mytasks-column-type": "قسم",
+	"unifiedtaskoverview-desc": "ورتݨ آلے دے کماں دے جائزے نال خاص ورقہ ݙیندا ہے",
+	"unifiedtaskoverview": "میݙے کم",
+	"unifiedtaskoverview-label-no-task": "ہݨ مکمل کرݨ کیتے کوئی کم کائنی۔",
+	"unifiedtaskoverview-personal-url-my-tasks": "کم",
+	"unifiedtaskoverview-search-placeholder": "تلاش",
+	"unifiedtaskoverview-no-login-text": "اپݨے کم ݙیکھݨ کیتے مہربانی کر کے لاگ ان کرو",
+	"unifiedtaskoverview-mytasks-title": "میݙے کھلے کم",
+	"unifiedtaskoverview-mytasks-desc": "موجودہ ورتݨ آلے کوں مقرر سارے کھلے کم ݙکھیندا ہے۔",
+	"unifiedtaskoverview-mytasks-empty": "ݙکھاوݨ کیتے کوئی کم کائنی۔",
+	"unifiedtaskoverview-mytasks-anon": "اپݨے کم ݙیکھݨ کیتے مہربانی کر کے لاگ ان کرو۔",
+	"unifiedtaskoverview-mytasks-error": "کم لوڈ کائنی کر سڳیا۔",
+	"unifiedtaskoverview-mytasks-attr-types-help": "فہرست وچ ݙکھاوݨ کیتے کماں دیاں کیڑھیاں قسماں چݨو۔ ساریاں قسماں ݙکھاوݨ کیتے خالی چھوڑ ݙیو۔",
+	"unifiedtaskoverview-label-no-results": "کوئی کم کائنی لبھے۔",
+	"unifiedtaskoverview-label-no-results-description": "تہاݙی تلاش نال کوئی کم کائنی ملدا۔ ہجے جانچو یا ٻیا تلاش لفظ آزماؤ۔"
 }
